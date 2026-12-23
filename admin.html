@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a09"><title>Admin | Dinusha Gem & Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">DG</span><span class="brand-name"><strong>DINUSHA</strong><small>GEM &amp; JEWELLERY</small></span></a><a class="header-cta" href="index.html">View website ↗</a></header>
+<main class="admin-main">
+  <section class="admin-title"><p class="eyebrow">PRIVATE STORE MANAGEMENT</p><h1>Product dashboard</h1><p>Sign in to add and manage the products shown on your public website.</p></section>
+  <section id="setupNotice" class="notice" hidden>Supabase has not been configured yet. Follow the setup steps in <strong>README.md</strong>, then add the project URL and anon key to <strong>supabase-config.js</strong>.</section>
+  <section id="loginPanel" class="admin-panel narrow">
+    <h2>Admin sign in</h2>
+    <form id="loginForm"><label>Email<input type="email" id="email" required autocomplete="username"></label><label>Password<input type="password" id="password" required autocomplete="current-password"></label><button class="button button-gold" type="submit">Sign in</button><p id="loginMessage" class="form-message"></p></form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="dashboard-bar"><div><h2>Your products</h2><p id="adminEmail"></p></div><button id="logoutBtn" class="outline-btn">Sign out</button></div>
+    <div class="admin-panel">
+      <h2>Store contact settings</h2>
+      <form id="settingsForm" class="settings-form">
+        <label>WhatsApp number (international format)
+          <input id="whatsappNumber" type="tel" inputmode="numeric" placeholder="94779324482" required pattern="[0-9]{10,15}">
+          <small>Enter country code + number, without +, spaces or dashes. Example: 94779324482</small>
+        </label>
+        <button class="button button-gold" type="submit" id="saveSettingsBtn">Save WhatsApp number</button>
+        <span id="settingsMessage" class="form-message"></span>
+      </form>
+    </div>
+    <div class="admin-panel">
+      <h2 id="formTitle">Add a product</h2>
+      <form id="productForm" class="product-form">
+        <input type="hidden" id="productId">
+        <label>Product name (English)<input id="nameEn" required maxlength="100"></label>
+        <label>Product name (සිංහල)<input id="nameSi" required maxlength="100"></label>
+        <label>Category<select id="category" required><option value="gems">Natural gems</option><option value="gold">Gold jewellery</option><option value="silver">Silver jewellery</option><option value="gem-jewellery">Gemstone jewellery</option></select></label>
+        <label>Price (LKR)<input id="price" type="number" min="0" step="1" placeholder="Leave blank to show price on request"></label>
+        <label>Description (English)<textarea id="descEn" rows="3"></textarea></label>
+        <label>Description (සිංහල)<textarea id="descSi" rows="3"></textarea></label>
+        <label class="wide">Product photo<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG or WebP. Maximum recommended size: 5 MB.</small></label>
+        <div class="wide preview-wrap"><img id="preview" alt="Selected product preview" hidden></div>
+        <div class="wide form-actions"><button class="button button-gold" type="submit" id="saveBtn">Save product</button><button class="outline-btn" type="button" id="cancelEdit" hidden>Cancel edit</button><span id="saveMessage" class="form-message"></span></div>
+      </form>
+    </div>
+    <div class="admin-panel"><h2>Published products</h2><div id="adminProducts" class="admin-products"></div></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="admin.js"></script>
+</body></html>
