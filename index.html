@@ -3,91 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a09">
-  <meta name="description" content="Discover natural gemstones and fine jewellery at Dinusha Gem & Jewellery.">
-  <title>Dinusha Gem & Jewellery | Timeless Natural Beauty</title>
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Discover distinctive gemstones and jewellery at Dinusha Gem & Jewellery.">
+  <title>Dinusha Gem & Jewellery | A World of Radiance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="announcement" data-en="A world of natural beauty • Personal service via WhatsApp" data-si="ස්වභාවික අලංකාරයේ ලෝකයක් • WhatsApp හරහා පුද්ගලික සේවාව">A world of natural beauty • Personal service via WhatsApp</div>
-  <header class="site-header">
+  <canvas id="goldDust" aria-hidden="true"></canvas>
+  <div class="announcement" id="announcement">A world of natural beauty <span>✦</span> Personal service, just a message away</div>
+  <header class="site-header" id="siteHeader">
     <a class="brand" href="#home" aria-label="Dinusha Gem and Jewellery home">
-      <span class="brand-mark">DG</span>
-      <span class="brand-name"><strong>DINUSHA</strong><small>GEM &amp; JEWELLERY</small></span>
+      <span class="brand-mark" id="brandMark">DG</span>
+      <span class="brand-name"><strong id="brandName">DINUSHA</strong><small>GEM &amp; JEWELLERY</small></span>
     </a>
-    <nav class="desktop-nav">
-      <a href="#collections" data-en="Collections" data-si="එකතු">Collections</a>
-      <a href="#story" data-en="Our Story" data-si="අප ගැන">Our Story</a>
-      <a href="#contact" data-en="Contact" data-si="සම්බන්ධ වන්න">Contact</a>
+    <nav class="desktop-nav" id="desktopNav" aria-label="Main navigation">
+      <a href="#collections">Collections</a>
+      <a href="#why-us">Why us</a>
+      <a href="#story">Our story</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
-      <button class="lang-toggle" id="langToggle" type="button">සිංහල</button>
-      <a class="header-cta" href="#collections" data-en="Explore" data-si="ගවේෂණය කරන්න">Explore</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      <a class="header-cta" href="#collections">Explore collection <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <p class="eyebrow" data-en="NATURAL GEMSTONES • TIMELESS CRAFT" data-si="ස්වභාවික මැණික් • සදාකාලික නිර්මාණ">NATURAL GEMSTONES • TIMELESS CRAFT</p>
-        <h1 data-en="Beauty, formed<br>by nature." data-si="සොබාදහමෙන්<br>හැඩ වූ අලංකාරය.">Beauty, formed<br>by nature.</h1>
-        <p class="hero-copy" data-en="Discover the character and colour of carefully selected gems and jewellery." data-si="සැලකිල්ලෙන් තෝරාගත් මැණික් සහ ස්වර්ණාභරණවල වර්ණයත් අලංකාරයත් විඳින්න.">Discover the character and colour of carefully selected gems and jewellery.</p>
-        <a class="button button-gold" href="#collections" data-en="Discover the collection" data-si="අපගේ එකතුව බලන්න">Discover the collection <span>↗</span></a>
+      <div class="hero-image" id="heroImage"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE ART OF NATURAL ELEGANCE</p>
+        <h1 id="heroTitle">Beauty, formed<br><em>by nature.</em></h1>
+        <p class="hero-copy" id="heroDescription">Discover the character, colour and quiet brilliance of carefully selected gems and jewellery.</p>
+        <a class="button button-gold" href="#collections">Discover the collection <span>↗</span></a>
       </div>
-      <div class="hero-caption"><span>01 / 03</span><span data-en="THE ART OF NATURAL ELEGANCE" data-si="ස්වභාවික අලංකාරයේ කලාව">THE ART OF NATURAL ELEGANCE</span></div>
+      <div class="hero-bottom"><span>DINUSHA GEM &amp; JEWELLERY</span><span class="hero-scroll">SCROLL TO DISCOVER <i></i></span></div>
+      <div class="hero-index"><b>01</b><span>/</span> THE DINUSHA EDIT</div>
     </section>
 
-    <section class="intro section-wrap">
-      <p class="eyebrow" data-en="THE DINUSHA SELECTION" data-si="DINUSHA තේරීම">THE DINUSHA SELECTION</p>
-      <h2 data-en="A little wonder.<br>A lasting impression." data-si="කුඩා විස්මයක්.<br>දිගුකල් පවතින මතකයක්.">A little wonder.<br>A lasting impression.</h2>
-      <p class="intro-text" data-en="From the depth of natural gemstones to the refined beauty of jewellery, explore pieces that make every moment feel special." data-si="ස්වභාවික මැණික්වල ගැඹුරු වර්ණයේ සිට අලංකාර ස්වර්ණාභරණ දක්වා, සෑම මොහොතක්ම විශේෂ කරන නිර්මාණ සොයා බලන්න.">From the depth of natural gemstones to the refined beauty of jewellery, explore pieces that make every moment feel special.</p>
+    <section class="intro section-wrap reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> THE DINUSHA SELECTION</p>
+      <h2>A little wonder.<br><em>A lasting impression.</em></h2>
+      <p class="intro-text">From the depth of natural gemstones to the refined beauty of jewellery, discover pieces that make every moment feel special.</p>
+      <span class="intro-ornament" aria-hidden="true">✳</span>
     </section>
 
     <section class="collections section-wrap" id="collections">
-      <div class="section-heading">
-        <div><p class="eyebrow" data-en="EXPLORE OUR WORLD" data-si="අපගේ ලෝකය ගවේෂණය කරන්න">EXPLORE OUR WORLD</p><h2 data-en="Our collections" data-si="අපගේ එකතු">Our collections</h2></div>
-        <p data-en="Find a piece that speaks to you." data-si="ඔබේ සිතට සමීප නිර්මාණයක් සොයාගන්න.">Find a piece that speaks to you.</p>
+      <div class="section-heading reveal">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> EXPLORE OUR WORLD</p><h2>Our <em>collections</em></h2></div>
+        <p>Distinctive pieces. Timeless character.<br>Find the one that speaks to you.</p>
       </div>
-      <div class="filters" id="filters">
-        <button class="filter active" data-filter="all" data-en="All pieces" data-si="සියල්ල">All pieces</button>
-        <button class="filter" data-filter="gems" data-en="Natural gems" data-si="ස්වභාවික මැණික්">Natural gems</button>
-        <button class="filter" data-filter="gold" data-en="Gold jewellery" data-si="රන් ආභරණ">Gold jewellery</button>
-        <button class="filter" data-filter="silver" data-en="Silver jewellery" data-si="රිදී ආභරණ">Silver jewellery</button>
-        <button class="filter" data-filter="gem-jewellery" data-en="Gem jewellery" data-si="මැණික් ආභරණ">Gem jewellery</button>
+      <div class="collection-cards" id="collectionCards" aria-label="Jewellery categories"></div>
+      <div class="catalogue-heading reveal">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> THE CURATED EDIT</p><h3>Featured <em>pieces</em></h3></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Search the collection..." aria-label="Search products"><kbd>⌘ K</kbd></label>
       </div>
-      <div class="product-grid" id="productGrid"></div>
-      <p class="catalogue-note" data-en="Browse our featured selection. Contact us on WhatsApp for current availability, details and prices." data-si="අපගේ තෝරාගත් නිර්මාණ එකතුව බලන්න. පවතින භාණ්ඩ, විස්තර සහ මිල ගණන් සඳහා WhatsApp හරහා අප අමතන්න.">Browse our featured selection. Contact us on WhatsApp for current availability, details and prices.</p>
+      <div class="filter-row" id="filters"><button class="filter active" data-filter="all" type="button">All pieces</button></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="catalogue-note">For product details, availability and pricing, speak with us directly on WhatsApp.</p>
+    </section>
+
+    <section class="why-section" id="why-us">
+      <div class="section-wrap">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> THE DINUSHA DIFFERENCE</p><h2>Beauty with a<br><em>personal touch.</em></h2></div>
+          <p>More than a collection — a thoughtful way to discover something meaningful.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card reveal"><span class="benefit-number">01</span><span class="benefit-icon">✧</span><h3>Curated with care</h3><p>Explore a considered selection of gems and jewellery, chosen for their distinctive character.</p></article>
+          <article class="benefit-card reveal"><span class="benefit-number">02</span><span class="benefit-icon">◇</span><h3>Personal guidance</h3><p>Ask questions and get personal assistance as you discover a piece that feels right.</p></article>
+          <article class="benefit-card reveal"><span class="benefit-number">03</span><span class="benefit-icon">↗</span><h3>Direct connection</h3><p>Speak with us directly on WhatsApp about product details, availability and pricing.</p></article>
+        </div>
+      </div>
     </section>
 
     <section class="story" id="story">
-      <div class="story-image"></div>
-      <div class="story-copy">
-        <p class="eyebrow" data-en="A PERSONAL TOUCH" data-si="පුද්ගලිකත්වයෙන් පිරි සේවාව">A PERSONAL TOUCH</p>
-        <h2 data-en="Chosen with care.<br>Shared with meaning." data-si="සැලකිල්ලෙන් තෝරාගත්.<br>අර්ථයක් සමඟ බෙදාගත්.">Chosen with care.<br>Shared with meaning.</h2>
-        <p data-en="At Dinusha Gem & Jewellery, we believe every gem has its own story. We are here to help you explore our collection and find the right piece for you." data-si="Dinusha Gem & Jewellery හි අප විශ්වාස කරන්නේ සෑම මැණිකකටම තමන්ගේම කතාවක් ඇති බවයි. අපගේ එකතුව ගවේෂණය කර ඔබට ගැළපෙන නිර්මාණය සොයාගැනීමට අපි ඔබට සහාය වන්නෙමු.">At Dinusha Gem & Jewellery, we believe every gem has its own story. We are here to help you explore our collection and find the right piece for you.</p>
-        <a class="text-link" href="#contact" data-en="Get in touch ↗" data-si="අප හා සම්බන්ධ වන්න ↗">Get in touch ↗</a>
+      <div class="story-image" id="aboutImage" role="img" aria-label="Elegant jewellery detail"></div>
+      <div class="story-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A PERSONAL TOUCH</p>
+        <h2 id="aboutTitle">Chosen with care.<br><em>Shared with meaning.</em></h2>
+        <p id="aboutDescription">At Dinusha Gem &amp; Jewellery, we believe every gem has its own story. We are here to help you explore our collection and find a piece that feels truly yours.</p>
+        <a class="text-link" href="#contact">Get in touch <span>↗</span></a>
+        <div class="story-signature">DINUSHA <span>GEM &amp; JEWELLERY</span></div>
       </div>
     </section>
 
+    <section class="promo-strip section-wrap" id="promoStrip" hidden>
+      <div class="promo-card" id="promoCard1"></div><div class="promo-card" id="promoCard2"></div><div class="promo-card" id="promoCard3"></div>
+    </section>
+
+    <section class="reviews-section section-wrap" id="reviews">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> WORDS THAT MATTER</p><h2>Kind words,<br><em>beautiful stories.</em></h2></div>
+        <button class="outline-gold" id="writeReviewBtn" type="button">Write a review <span>↗</span></button>
+      </div>
+      <div class="review-grid" id="reviewGrid"><div class="empty-reviews">Customer stories will appear here.</div></div>
+    </section>
+
     <section class="contact section-wrap" id="contact">
-      <p class="eyebrow" data-en="LET'S TALK" data-si="කතා කරමු">LET'S TALK</p>
-      <h2 data-en="Your next favourite<br>piece may be one message away." data-si="ඔබේ මීළඟ ප්‍රියතම නිර්මාණය<br>එක් පණිවිඩයක් දුරින් විය හැකියි.">Your next favourite<br>piece may be one message away.</h2>
-      <p data-en="For product details, availability and personal enquiries, message us directly." data-si="භාණ්ඩ විස්තර, ලබාගත හැකි බව සහ වෙනත් විමසීම් සඳහා අපට සෘජුවම පණිවිඩයක් එවන්න.">For product details, availability and personal enquiries, message us directly.</p>
-      <a class="button button-gold" id="contactWhatsapp" href="#" target="_blank" rel="noopener" data-en="Chat on WhatsApp ↗" data-si="WhatsApp හරහා කතා කරන්න ↗">Chat on WhatsApp ↗</a>
-      
+      <div class="contact-glow"></div>
+      <p class="eyebrow reveal"><span class="eyebrow-line"></span> LET'S TALK</p>
+      <h2 class="reveal">Your next favourite<br><em>piece may be one message away.</em></h2>
+      <p class="contact-copy reveal">For product details, availability and personal enquiries, message us directly. We'd love to hear from you.</p>
+      <a class="button button-gold reveal" id="contactWhatsapp" href="https://wa.me/94779324482" target="_blank" rel="noopener">Chat on WhatsApp <span>↗</span></a>
+      <div class="contact-details reveal" id="contactDetails"></div>
     </section>
   </main>
 
   <footer class="footer">
-    <a class="brand footer-brand" href="#home"><span class="brand-mark">DG</span><span class="brand-name"><strong>DINUSHA</strong><small>GEM &amp; JEWELLERY</small></span></a>
-    <p>© <span id="year"></span> Dinusha Gem &amp; Jewellery. <span data-en="All rights reserved." data-si="සියලු හිමිකම් ඇවිරිණි.">All rights reserved.</span></p>
-    <a href="admin.html" class="back-top" aria-label="Admin login">Admin ↗</a>
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">DG</span><span class="brand-name"><strong id="footerBrandName">DINUSHA</strong><small>GEM &amp; JEWELLERY</small></span></a>
+    <p>© <span id="year"></span> <span id="footerCopyrightName">Dinusha Gem &amp; Jewellery</span>. All rights reserved.</p>
+    <div class="footer-links" id="footerSocials"></div>
+    <a href="admin.html" class="admin-link">Owner login ↗</a>
   </footer>
+
+  <dialog class="quick-view" id="quickView" aria-labelledby="quickTitle">
+    <button class="modal-close" data-close-modal type="button" aria-label="Close">×</button>
+    <div class="quick-layout"><div class="quick-image" id="quickImage"></div><div class="quick-content"><p class="eyebrow" id="quickCategory">THE DINUSHA EDIT</p><h2 id="quickTitle">Product name</h2><p class="quick-status" id="quickStatus"></p><p class="quick-description" id="quickDescription"></p><p class="price-request">PRICE ON REQUEST</p><a class="button button-gold" id="quickWhatsapp" href="#" target="_blank" rel="noopener">Enquire on WhatsApp <span>↗</span></a></div></div>
+  </dialog>
+
+  <dialog class="review-modal" id="reviewModal" aria-labelledby="reviewTitle">
+    <button class="modal-close" data-close-modal type="button" aria-label="Close">×</button>
+    <div class="review-form-wrap"><p class="eyebrow">YOUR EXPERIENCE</p><h2 id="reviewTitle">Share your <em>story.</em></h2><p class="review-intro">Your review will be visible after it has been approved by our team.</p>
+      <form id="reviewForm"><label>Your name<input id="reviewName" maxlength="70" required placeholder="Name"></label><label>Your rating<select id="reviewRating" required><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Poor</option></select></label><label>Your review<textarea id="reviewText" rows="4" maxlength="700" required placeholder="Tell us about your experience..."></textarea></label><button class="button button-gold" type="submit" id="submitReview">Submit review <span>↗</span></button><p class="form-message" id="reviewMessage" role="status"></p></form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="script.js"></script>

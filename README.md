@@ -1,53 +1,70 @@
-# Dinusha Gem & Jewellery — website package
+# Dinusha Gem & Jewellery — Black & Gold Luxury Website
 
-A responsive English/Sinhala luxury catalogue with WhatsApp enquiries and a Supabase-powered product dashboard.
+A responsive English-only jewellery catalogue and private owner dashboard, built with HTML, CSS, JavaScript and Supabase. The public storefront has WhatsApp enquiries (no online checkout), dynamic categories, product quick-view, approved customer reviews, cinematic animations and owner-managed website content.
 
-## WhatsApp
-The supplied business WhatsApp number **0779324482** is prefilled (international format `94779324482`). The owner can change it any time from Admin Dashboard → Store contact settings. The public site's WhatsApp buttons automatically use the saved number.
+## What's included
 
-## What the dashboard does
-Open `admin.html` to sign in. After Supabase setup, the owner can:
-- Add and edit products in English and Sinhala
-- Select Natural Gems, Gold Jewellery, Silver Jewellery or Gemstone Jewellery
-- Set a price or leave it blank for "Price on request"
-- Upload product photos (JPG, PNG, WebP; max 5 MB)
-- Delete products
-- Change the business WhatsApp number from the dashboard's Store contact settings section
+### Public website
+- Black-and-gold luxury visual design with the existing DG monogram.
+- Cinematic hero with a transparent navigation header that becomes a fixed black header on scroll.
+- Animated floating gold-dust particles, gold shimmer buttons, reveal transitions and product hover effects. Respects the visitor's reduced-motion preference.
+- Responsive collections and product grids.
+- Dynamic category cards and filters, plus product-name search.
+- Product quick-view popup with one photo, details, availability and WhatsApp enquiry.
+- Featured pieces, Why Choose Us, About, customer reviews and contact sections.
+- Customer review submission; new reviews remain pending until the owner approves them.
+- English-only content and contact details loaded from the owner dashboard.
 
-Products, the WhatsApp contact number and photos are stored in Supabase and appear on the public catalogue. This is not a payment checkout; enquiries go to WhatsApp.
+### Private owner dashboard (`admin.html`)
+- Owner email/password login through Supabase Auth. There is no public registration.
+- Add, edit, hide, reserve, mark sold out and delete products. Upload one image per product.
+- Mark products as featured.
+- Create, rename, image-update and delete categories. A category with products assigned to it cannot be deleted until those products are moved or removed.
+- Approve, unpublish, edit and delete customer reviews. Add owner-managed testimonials.
+- Edit WhatsApp number, phone, email, address, opening hours, social links, business name, hero wording and About wording.
+- Upload and remove hero, About, promotional and optional logo images. Category images are managed with their categories.
 
-## One-time free setup (required for shared admin updates)
-The website files alone cannot provide a secure shared admin dashboard. Connect a free Supabase project:
+## Required setup
 
-1. Create a project at https://supabase.com/ (choose the Free plan).
-2. In Supabase → SQL Editor, run all the SQL in `supabase-setup.sql`.
-3. In Supabase → Authentication → Providers / Sign-in, keep Email enabled.
-4. In Supabase → Authentication → Settings, disable public sign-ups. Do not allow visitors to create accounts.
-5. In Supabase → Authentication → Users, add the owner's email as a user and set a strong password. Do not share the password in chat.
-6. In Project Settings → API, copy the Project URL and the `anon` / publishable public key.
-7. Paste those two values into `supabase-config.js`. Never use the `service_role` or secret key in browser files.
-8. Commit/upload all website files to your GitHub repository and deploy the repository with Cloudflare Pages:
-   - Cloudflare dashboard → Workers & Pages → Create application → Pages → Connect to Git.
-   - Select the repository.
-   - Framework preset: None.
-   - Build command: leave blank.
-   - Build output directory: `/`.
-   - Deploy.
+The supplied ZIP does not contain your Supabase project URL or public key. Those values are intentionally left blank in `supabase-config.js`; until you add them and run the SQL setup, the owner dashboard cannot log in and the live product data will not load.
 
-Then open `https://YOUR-SITE.pages.dev/admin.html` and sign in with the owner account.
+1. Create a Supabase project at [supabase.com](https://supabase.com/).
+2. In Supabase **SQL Editor**, run the complete updated `supabase-setup.sql`. It is designed to upgrade the original project and preserve existing products and the existing WhatsApp setting. It creates the new dynamic category, review and site-media tables, and adds product availability/featured fields.
+3. In Supabase **Authentication → Providers / Sign-in**, keep Email enabled.
+4. In Supabase **Authentication → Settings**, disable public sign-ups.
+5. In Supabase **Authentication → Users**, manually create the single owner account. The dashboard is intended for one owner; do not create public or staff accounts.
+6. In **Project Settings → API**, copy the Project URL and the `anon` / publishable public key.
+7. Paste those values into `supabase-config.js`:
+
+   ```js
+   window.DINUSHA_SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+   window.DINUSHA_SUPABASE_ANON_KEY = "YOUR-ANON-PUBLIC-KEY";
+   ```
+
+8. Deploy the complete folder to a static host such as Cloudflare Pages or Netlify. Use no build command and set the output directory to the project root.
+9. Open `https://YOUR-DOMAIN/admin.html`, sign in with the owner account, add products, review categories, and update store settings.
+
+## Existing project compatibility
+
+The original project already used Supabase tables named `products` and `store_settings`, and a storage bucket named `product-images`. The new SQL keeps those names, removes the old hard-coded category check, seeds the four original categories, and adds new capabilities without dropping existing products. Back up your Supabase project before applying any database migration.
 
 ## Security notes
-- The dashboard relies on Supabase Auth and Row Level Security. The SQL grants management access to authenticated users, so public sign-ups MUST remain disabled. Only create the owner's account yourself.
-- The anon/public key is intended for browser use when RLS is enabled. Never publish a service-role or secret key.
-- Keep the owner's login credentials private and enable strong password protection.
-- Free services have quotas, fair-use limits and changing terms. Check current provider terms and usage limits before publishing.
-- Use product photos that the business has permission to publish. Do not claim a gem is natural, certified or of a particular origin unless verified.
 
-## Files
+- Never put a Supabase `service_role` or secret key in browser code. Only the anon/publishable key belongs in `supabase-config.js`.
+- Keep public sign-ups disabled and create only the owner's Supabase user. Authenticated users can manage the store under the included Row Level Security policies.
+- Public visitors can read the catalogue, site settings, website images and approved reviews. They can submit only pending reviews.
+- The image bucket accepts JPG, PNG and WebP images up to 5 MB.
+- The site uses Google Fonts, the Supabase JavaScript CDN and externally hosted fallback photography. A live deployment therefore needs an internet connection.
+- WhatsApp links use the business number saved in Store Settings. The initial fallback number is the one present in the original project: `94779324482`.
+- Use only product images and customer testimonials that the business has permission to publish. Do not claim a gemstone is natural, certified or from a particular origin unless verified.
+
+## Project files
+
 - `index.html` — public storefront
-- `admin.html` — private dashboard sign-in and product editor
-- `script.js` — public catalogue and WhatsApp links
-- `admin.js` — dashboard logic
-- `supabase-config.js` — paste Supabase URL and anon key here
-- `supabase-setup.sql` — database and storage setup
-- `style.css`, `admin.css` — design
+- `style.css` — public luxury design and animations
+- `script.js` — storefront data, filters, quick view, reviews and animations
+- `admin.html` — private owner dashboard
+- `admin.css` — owner dashboard design
+- `admin.js` — owner dashboard functionality
+- `supabase-config.js` — Supabase project URL and anon key (blank until configured)
+- `supabase-setup.sql` — database migration, Row Level Security and image storage policies

@@ -1,51 +1,105 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090a09"><title>Admin | Dinusha Gem & Jewellery</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090909">
+  <title>Owner Dashboard | Dinusha Gem & Jewellery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
 </head>
 <body class="admin-body">
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">DG</span><span class="brand-name"><strong>DINUSHA</strong><small>GEM &amp; JEWELLERY</small></span></a><a class="header-cta" href="index.html">View website ↗</a></header>
-<main class="admin-main">
-  <section class="admin-title"><p class="eyebrow">PRIVATE STORE MANAGEMENT</p><h1>Product dashboard</h1><p>Sign in to add and manage the products shown on your public website.</p></section>
-  <section id="setupNotice" class="notice" hidden>Supabase has not been configured yet. Follow the setup steps in <strong>README.md</strong>, then add the project URL and anon key to <strong>supabase-config.js</strong>.</section>
-  <section id="loginPanel" class="admin-panel narrow">
-    <h2>Admin sign in</h2>
-    <form id="loginForm"><label>Email<input type="email" id="email" required autocomplete="username"></label><label>Password<input type="password" id="password" required autocomplete="current-password"></label><button class="button button-gold" type="submit">Sign in</button><p id="loginMessage" class="form-message"></p></form>
-  </section>
-  <section id="dashboard" hidden>
-    <div class="dashboard-bar"><div><h2>Your products</h2><p id="adminEmail"></p></div><button id="logoutBtn" class="outline-btn">Sign out</button></div>
-    <div class="admin-panel">
-      <h2>Store contact settings</h2>
-      <form id="settingsForm" class="settings-form">
-        <label>WhatsApp number (international format)
-          <input id="whatsappNumber" type="tel" inputmode="numeric" placeholder="94779324482" required pattern="[0-9]{10,15}">
-          <small>Enter country code + number, without +, spaces or dashes. Example: 94779324482</small>
-        </label>
-        <button class="button button-gold" type="submit" id="saveSettingsBtn">Save WhatsApp number</button>
-        <span id="settingsMessage" class="form-message"></span>
-      </form>
-    </div>
-    <div class="admin-panel">
-      <h2 id="formTitle">Add a product</h2>
-      <form id="productForm" class="product-form">
-        <input type="hidden" id="productId">
-        <label>Product name (English)<input id="nameEn" required maxlength="100"></label>
-        <label>Product name (සිංහල)<input id="nameSi" required maxlength="100"></label>
-        <label>Category<select id="category" required><option value="gems">Natural gems</option><option value="gold">Gold jewellery</option><option value="silver">Silver jewellery</option><option value="gem-jewellery">Gemstone jewellery</option></select></label>
-        <label>Price (LKR)<input id="price" type="number" min="0" step="1" placeholder="Leave blank to show price on request"></label>
-        <label>Description (English)<textarea id="descEn" rows="3"></textarea></label>
-        <label>Description (සිංහල)<textarea id="descSi" rows="3"></textarea></label>
-        <label class="wide">Product photo<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG or WebP. Maximum recommended size: 5 MB.</small></label>
-        <div class="wide preview-wrap"><img id="preview" alt="Selected product preview" hidden></div>
-        <div class="wide form-actions"><button class="button button-gold" type="submit" id="saveBtn">Save product</button><button class="outline-btn" type="button" id="cancelEdit" hidden>Cancel edit</button><span id="saveMessage" class="form-message"></span></div>
-      </form>
-    </div>
-    <div class="admin-panel"><h2>Published products</h2><div id="adminProducts" class="admin-products"></div></div>
-  </section>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="admin.js"></script>
-</body></html>
+  <header class="admin-topbar"><a class="brand" href="index.html"><span class="brand-mark">DG</span><span class="brand-name"><strong>DINUSHA</strong><small>OWNER STUDIO</small></span></a><div class="topbar-right"><span class="secure-label">◈ PRIVATE OWNER AREA</span><a class="header-cta" href="index.html" target="_blank" rel="noopener">View website ↗</a></div></header>
+  <main class="admin-shell">
+    <section id="setupNotice" class="setup-notice" hidden><strong>Supabase setup required</strong><p>Add your Supabase project URL and anon/public key to <code>supabase-config.js</code>, then run the SQL in <code>supabase-setup.sql</code> in your Supabase SQL Editor. This dashboard intentionally has no public registration.</p><a href="README.md" target="_blank">Read the setup guide ↗</a></section>
+    <section id="loginPanel" class="login-panel">
+      <div class="login-decoration"><div class="login-gem">◇</div><p class="eyebrow">DINUSHA GEM &amp; JEWELLERY</p><h1>Your private<br><em>owner studio.</em></h1><p>Manage your products, collections, customer stories and the details of your store — all in one place.</p><span class="login-bottom">PRIVATE ACCESS · OWNER SIGN-IN ONLY</span></div>
+      <div class="login-form-area"><p class="eyebrow"><span class="eyebrow-line"></span> WELCOME BACK</p><h2>Sign in</h2><p class="muted">Use the owner email and password created in Supabase.</p>
+        <form id="loginForm"><label>Email address<input id="email" type="email" required autocomplete="username" placeholder="owner@example.com"></label><label>Password<input id="password" type="password" required autocomplete="current-password" placeholder="Your password"></label><button class="gold-button" type="submit" id="loginButton">Enter dashboard <span>↗</span></button><p id="loginMessage" class="form-message" role="status"></p></form>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard-layout" hidden>
+      <aside class="admin-sidebar">
+        <div class="sidebar-label">STORE MANAGEMENT</div>
+        <a href="#overview" class="side-link active">◈ <span>Overview</span></a>
+        <a href="#products" class="side-link">◇ <span>Products</span></a>
+        <a href="#categories" class="side-link">▦ <span>Categories</span></a>
+        <a href="#reviews" class="side-link">☆ <span>Customer reviews</span></a>
+        <div class="sidebar-label side-spacer">WEBSITE</div>
+        <a href="#settings" class="side-link">⚙ <span>Store settings</span></a>
+        <a href="#media" class="side-link">▧ <span>Image manager</span></a>
+        <div class="sidebar-bottom"><span class="owner-pill">● OWNER ACCESS</span><button id="logoutBtn" class="signout-button" type="button">Sign out ↗</button></div>
+      </aside>
+
+      <div class="admin-content">
+        <section class="welcome-row" id="overview"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR STORE AT A GLANCE</p><h1>Good to see you.</h1><p class="muted">A little control room for your world of gems and jewellery.</p></div><div class="owner-account"><span class="owner-avatar">DG</span><span><strong id="adminEmail">Owner</strong><small>Store owner</small></span></div></section>
+        <div class="stats-grid"><article class="stat-card"><span>LIVE PRODUCTS</span><strong id="statProducts">—</strong><small>In your catalogue</small></article><article class="stat-card"><span>CATEGORIES</span><strong id="statCategories">—</strong><small>Collections managed</small></article><article class="stat-card"><span>REVIEWS TO CHECK</span><strong id="statPending">—</strong><small>Awaiting approval</small></article><article class="stat-card"><span>APPROVED REVIEWS</span><strong id="statApproved">—</strong><small>Visible on the website</small></article></div>
+
+        <section class="admin-section" id="products">
+          <div class="section-title-row"><div><p class="eyebrow">CATALOGUE MANAGEMENT</p><h2>Products</h2><p class="muted">Add, edit and organise the pieces customers can discover.</p></div><span class="section-count" id="productCount">0 ITEMS</span></div>
+          <div class="admin-card"><div class="card-heading"><div><span class="card-kicker">PRODUCT EDITOR</span><h3 id="productFormTitle">Add a new piece</h3></div><span class="step-mark">01</span></div>
+            <form id="productForm" class="admin-form-grid"><input type="hidden" id="productId">
+              <label class="span-2">Product name<input id="productName" required maxlength="120" placeholder="e.g. Blue Sapphire Ring"></label>
+              <label>Category<select id="productCategory" required><option value="">Choose a category</option></select></label>
+              <label>Availability<select id="productStatus"><option value="available">Available</option><option value="sold_out">Sold Out</option><option value="reserved">Reserved</option><option value="hidden">Hidden from website</option></select></label>
+              <label class="span-2">Description<textarea id="productDescription" rows="3" maxlength="1000" placeholder="Describe this piece for your customers..."></textarea></label>
+              <label class="upload-field span-2">Product photograph <span class="upload-note">One photo per product · JPG, PNG or WebP · up to 5 MB</span><input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+              <div class="photo-preview span-2"><img id="productPreview" alt="Product photo preview" hidden><span id="productPreviewEmpty">Your photo preview will appear here.</span></div>
+              <label class="check-field span-2"><input id="productFeatured" type="checkbox"><span>Feature this product on the homepage</span></label>
+              <div class="form-actions span-2"><button class="gold-button" type="submit" id="saveProductButton">Save product <span>↗</span></button><button class="quiet-button" id="cancelProductEdit" type="button" hidden>Cancel edit</button><p id="productMessage" class="form-message"></p></div>
+            </form>
+          </div>
+          <div class="admin-card"><div class="card-heading"><div><span class="card-kicker">YOUR CATALOGUE</span><h3>Published &amp; hidden products</h3></div><input id="adminProductSearch" class="compact-search" type="search" placeholder="Search products..."></div><div id="adminProducts" class="admin-list"><p class="muted">Loading products…</p></div></div>
+        </section>
+
+        <section class="admin-section" id="categories">
+          <div class="section-title-row"><div><p class="eyebrow">COLLECTION CONTROL</p><h2>Categories</h2><p class="muted">Create, rename and illustrate your own collections.</p></div></div>
+          <div class="admin-card"><div class="card-heading"><div><span class="card-kicker">NEW COLLECTION</span><h3>Add a category</h3></div><span class="step-mark">02</span></div>
+            <form id="categoryForm" class="admin-form-grid"><label>Category name<input id="categoryName" required maxlength="70" placeholder="e.g. Diamond Jewellery"></label><label>Short description<input id="categoryDescription" maxlength="180" placeholder="A short collection introduction"></label><label class="upload-field span-2">Category photograph <span class="upload-note">Optional · displayed in the collections section</span><input id="categoryPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="form-actions span-2"><button class="gold-button" type="submit" id="saveCategoryButton">Create category <span>↗</span></button><p id="categoryMessage" class="form-message"></p></div></form>
+          </div>
+          <div class="admin-card"><div class="card-heading"><div><span class="card-kicker">YOUR COLLECTIONS</span><h3>Manage categories</h3></div></div><div id="adminCategories" class="admin-list"></div></div>
+        </section>
+
+        <section class="admin-section" id="reviews">
+          <div class="section-title-row"><div><p class="eyebrow">CUSTOMER VOICES</p><h2>Reviews</h2><p class="muted">Approve customer submissions or add a testimonial yourself.</p></div></div>
+          <div class="admin-card"><div class="card-heading"><div><span class="card-kicker">OWNER TESTIMONIAL</span><h3>Add a review</h3></div><span class="step-mark">03</span></div>
+            <form id="testimonialForm" class="admin-form-grid"><label>Customer name<input id="testimonialName" required maxlength="70" placeholder="Customer name"></label><label>Star rating<select id="testimonialRating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label><label class="span-2">Review<textarea id="testimonialText" rows="3" required maxlength="700" placeholder="Customer testimonial..."></textarea></label><div class="form-actions span-2"><button class="gold-button" type="submit" id="saveTestimonialButton">Publish testimonial <span>↗</span></button><p id="testimonialMessage" class="form-message"></p></div></form>
+          </div>
+          <div class="admin-card"><div class="card-heading"><div><span class="card-kicker">REVIEW MODERATION</span><h3>Customer submissions</h3></div><span class="section-count" id="reviewCount">0 REVIEWS</span></div><div id="adminReviews" class="admin-list"></div></div>
+        </section>
+
+        <section class="admin-section" id="settings">
+          <div class="section-title-row"><div><p class="eyebrow">YOUR BUSINESS DETAILS</p><h2>Store settings</h2><p class="muted">These details are displayed across your public website.</p></div></div>
+          <div class="admin-card"><div class="card-heading"><div><span class="card-kicker">BUSINESS PROFILE</span><h3>Contact &amp; identity</h3></div><span class="step-mark">04</span></div>
+            <form id="settingsForm" class="admin-form-grid">
+              <label>Website / business name<input id="settingBusinessName" required maxlength="100" placeholder="Dinusha Gem & Jewellery"></label>
+              <label>WhatsApp number<input id="settingWhatsapp" required inputmode="tel" placeholder="94779324482"><small>Country code + number, digits only. Example: 94779324482</small></label>
+              <label>Telephone number<input id="settingPhone" type="tel" placeholder="+94 77 123 4567"></label>
+              <label>Email address<input id="settingEmail" type="email" placeholder="hello@example.com"></label>
+              <label class="span-2">Business address<input id="settingAddress" placeholder="Your showroom or business address"></label>
+              <label class="span-2">Opening hours<input id="settingHours" placeholder="Monday – Saturday · 9.00 AM – 6.00 PM"></label>
+              <label>Facebook URL<input id="settingFacebook" type="url" placeholder="https://facebook.com/..."></label>
+              <label>Instagram URL<input id="settingInstagram" type="url" placeholder="https://instagram.com/..."></label>
+              <label class="span-2">TikTok URL<input id="settingTiktok" type="url" placeholder="https://tiktok.com/@..."></label>
+              <div class="span-2 form-divider"><span>HOMEPAGE WORDING</span></div>
+              <label class="span-2">Hero headline<input id="settingHeroTitle" maxlength="150" placeholder="Beauty, formed by nature."></label>
+              <label class="span-2">Hero description<textarea id="settingHeroDescription" rows="2" maxlength="300"></textarea></label>
+              <label class="span-2">About section headline<input id="settingAboutTitle" maxlength="150"></label>
+              <label class="span-2">About section description<textarea id="settingAboutDescription" rows="3" maxlength="800"></textarea></label>
+              <div class="form-actions span-2"><button class="gold-button" type="submit" id="saveSettingsButton">Save store settings <span>↗</span></button><p id="settingsMessage" class="form-message"></p></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="admin-section" id="media">
+          <div class="section-title-row"><div><p class="eyebrow">VISUAL DIRECTION</p><h2>Image manager</h2><p class="muted">Change the photographs that shape your storefront.</p></div></div>
+          <div class="media-grid" id="mediaManager"></div>
+        </section>
+        <footer class="admin-footer">DINUSHA GEM &amp; JEWELLERY <span>PRIVATE OWNER STUDIO</span></footer>
+      </div>
+    </section>
+  </main>
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="admin.js"></script>
+</body>
+</html>
